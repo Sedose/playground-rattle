@@ -1,0 +1,4 @@
+#![dialect(Rust)]
+
+// Starter: not yet built or run with Rattle.
+fn main() { println!("Hello, Rattle!"); }
