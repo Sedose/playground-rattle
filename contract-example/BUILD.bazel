@@ -1,0 +1,4 @@
+# Untested contract experiment.
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(name = "contract")

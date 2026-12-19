@@ -1,4 +1,24 @@
+// Adapted from anthropics/rattle tests/programs/hello.
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+// Not yet built or run with Rattle; these std modules have no proofs.
+
 #![dialect(Rust)]
 
-// Starter: not yet built or run with Rattle.
-fn main() { println!("Hello, Rattle!"); }
+use std::io::{self, Write};
+use std::process::ExitCode;
+
+fn main() -> io::Result<ExitCode> {
+    let text = normalize("Hello, Rattle! 123");
+    io::stdout().write_all(text.as_bytes())?;
+    io::stdout().write_all(b"\n")?;
+    Ok(ExitCode::SUCCESS)
+}
+
+// normalize is adapted from anthropics/rattle/rattle/docs/GUIDE.md.
+fn normalize(word: &str) -> String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::<String>()
+        .to_lowercase()
+}

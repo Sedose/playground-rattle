@@ -1,0 +1,16 @@
+// Untested contract experiment; not yet proved or run.
+
+#[total]
+fn add_one(x: u8) -> u8
+    requires { x < 255 }
+    ensures { result = x + 1 }
+{
+        x + 1
+}
+
+#[total]
+fn main() -> u8
+    ensures { result = 0 }
+{
+        if add_one(41) == 42 { 0 } else { 1 }
+}
